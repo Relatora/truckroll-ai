@@ -18,8 +18,10 @@ public static class Transactions
     /// step commits only when it owns the transaction, and the outer step decides otherwise.
     /// </para>
     /// <para>
-    /// READ COMMITTED rather than MySQL's REPEATABLE READ: booking numbers jobs as MAX + 1 and
-    /// retries on a clash, and under a frozen snapshot every retry reads the same stale maximum.
+    /// READ COMMITTED rather than MySQL's REPEATABLE READ: each statement sees what's committed
+    /// now, and InnoDB takes no gap locks, so concurrent bookings and status changes don't block
+    /// each other on ranges they never touch. (It began as a fix for the old MAX + 1 job
+    /// numbering, which a counter replaced in #50; the reasons above are why it stayed.)
     /// </para>
     /// </remarks>
     public static async Task<UnitOfWork> BeginOrJoinTransactionAsync(this TruckrollDbContext db, CancellationToken cancellationToken)

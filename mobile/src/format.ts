@@ -59,6 +59,16 @@ export const typeLabel: Record<JobType, string> = {
   Estimate: 'Estimate',
 };
 
+/**
+ * The API's equipment kind in words: "WaterHeater" is "Water heater". The server sends enum
+ * names, and a new kind should read sensibly without an app update, so this splits the name
+ * rather than keeping a list.
+ */
+export function equipmentLabel(kind: string): string {
+  const words = kind.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 /** "1 change" / "3 changes". */
 export function changes(count: number): string {
   return count === 1 ? '1 change' : `${count} changes`;

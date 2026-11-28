@@ -79,6 +79,16 @@ Two read rules are new in `AccessScope`:
 - **A technician can learn a branch job's status and assignee** by guessing its id. The
   customer's details stay hidden. We accept that, since branch staff see the board anyway.
 
+## How it's checked
+
+- **The rules:** `FieldRulesTests` (pure) and `FieldTests` (the endpoints on real MySQL): a
+  change sent twice, a change from another account, each row of the table above.
+- **The phone's side:** Vitest tests of `mobile/src/sync` against a fake server that records
+  change ids the way the real one does.
+- **End to end:** `web/e2e/field.spec.ts` runs the app's web build with the browser's network
+  cut. Work done offline reaches the office once, with the phone's time, and a job the office
+  took back stays taken back with the resolution kept as a note.
+
 ## Alternatives considered
 
 - **State sync with last-write-wins** (send the whole job, newest timestamp wins): it depends on

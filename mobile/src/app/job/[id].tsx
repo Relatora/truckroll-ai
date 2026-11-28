@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Switch, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { FieldChangeKind } from '../../api/types';
-import { formatDate, formatTime, formatWindow, typeLabel } from '../../format';
+import { equipmentLabel, formatDate, formatTime, formatWindow, typeLabel } from '../../format';
 import { useField } from '../../state/FieldProvider';
 import { canComplete, canStart, type ViewJob } from '../../sync/queue';
 import { Button, Label, Notice, Section, StatusChip } from '../../ui/components';
@@ -108,7 +108,7 @@ function JobDetail({ job }: { job: ViewJob }) {
         <Section title={`${job.equipment.brand} ${job.equipment.model}`}>
           <Facts
             rows={[
-              ['Unit', job.equipment.kind],
+              ['Unit', equipmentLabel(job.equipment.kind)],
               ['Serial', job.equipment.serialNumber],
               ['Installed', formatDate(job.equipment.installedOn)],
               [
