@@ -40,6 +40,12 @@ password for all of them is `truckroll-demo`.
 | `dana@kestrel.test`   | CSR            | Guelph's customers and calls            |
 | `nadia@kestrel.test`  | Technician     | Her own jobs and those customers        |
 
+**The technician app** lives in `mobile/` and talks to the same API. With the stack up:
+`cd mobile && npm install && npx expo export --platform web && npm run serve:web`, then open
+http://localhost:8081 at phone size and sign in as Nadia. That's a build served as files, which
+is what this machine has room for; `npm run web` runs Expo's live dev server instead, if yours
+has the memory. `npm run android` runs it on an emulator or a phone with Expo Go.
+
 Then check the models: `GET http://localhost:3000/api/dev/ai-check` asks the chat model one
 question and embeds one string, and tells you which models answered.
 
@@ -57,6 +63,8 @@ These are the ones I actually hit.
 | Tests fail with Docker containers exiting (code 255)   | The machine ran out of memory. Stop loaded models (`ollama stop qwen2.5:7b`) and close the stack before running the gate.                                    |
 | `scripts/ci.ps1` refuses the web build                 | A `next dev` for this app is running. The gate won't build next to it; stop the stack first.                                                                 |
 | `dotnet format` fails on a file you didn't touch much  | Your editor saved it with CRLF line endings. The repo is LF.                                                                                                 |
+| The technician app can't sign in from the browser      | It's served from its own origin (8081), and the API allows only the origins in `Field:AppOrigins`. The AppHost sets `http://localhost:8081`; a different port needs adding there. |
+| A phone or emulator can't reach the API                | `localhost` on a phone is the phone. Set `EXPO_PUBLIC_API_URL` to `http://10.0.2.2:3000` for the Android emulator, or your machine's LAN address for a phone. |
 | A certificate trust prompt on first start              | Aspire may ask once to trust its local development certificate. It's a system prompt, so it's yours to answer; nothing in the repo answers it for you.     |
 
 ## Day one: read the code in this order
@@ -98,6 +106,7 @@ src/Truckroll.Api/
 tests/Truckroll.Api.Tests/      xUnit v3 + Testcontainers; fake models, real databases
 tools/Truckroll.Eval/           Retrieval, dispatch and extraction evals → evals/*.md
 web/                            Next.js 16: app/ pages, components/, lib/ hooks, e2e/ Playwright
+mobile/                         The technician app (Expo): src/app screens, src/sync the offline queue
 docs/                           Design, ADRs, MCP, this file, demo script, review guide
 ```
 

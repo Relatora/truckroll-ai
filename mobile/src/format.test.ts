@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changes, formatAge, formatDay, formatWindow } from './format';
+import { changes, equipmentLabel, formatAge, formatDay, formatWindow } from './format';
 
 describe('format', () => {
   it("shows a job's window in the company's time zone, whatever the phone's", () => {
@@ -23,5 +23,13 @@ describe('format', () => {
 
   it('counts changes in plain words', () => {
     expect([changes(1), changes(3)]).toEqual(['1 change', '3 changes']);
+  });
+
+  it('names equipment in words, not enum names', () => {
+    expect(['WaterHeater', 'TanklessWaterHeater', 'Furnace'].map(equipmentLabel)).toEqual([
+      'Water heater',
+      'Tankless water heater',
+      'Furnace',
+    ]);
   });
 });

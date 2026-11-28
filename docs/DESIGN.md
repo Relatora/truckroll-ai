@@ -190,12 +190,21 @@ one is recorded.
 - **Redis needs its search module loaded explicitly under Aspire.** Aspire skips the image's
   entrypoint, so `WithModule(RedisModules.Search)` is in the AppHost. Testcontainers tests
   couldn't catch it, which is why AI work also gets checked on the real stack.
-- **Booking runs at READ COMMITTED.** The job-number retry (MAX + 1, then retry on a
-  duplicate) kept failing under MySQL's default REPEATABLE READ, because a retry inside the
-  same transaction reads the same old snapshot and picks the same number.
+- **Job numbers come from a counter row** (v0.3, #50). "The highest number plus one, retry on a
+  duplicate" first needed READ COMMITTED to see fresh numbers, then a floor past the number
+  that collided. Under the parallel load the field tests added, simultaneous bookings still
+  collided in lock-step until one failed. A `Counters` row taken with `LAST_INSERT_ID(Value + 1)`
+  on its own connection can't hand a number out twice.
 - **The MCP server has seven tools, not six plus "a write tool".** The write tool is
   `create_draft_note`, and it creates a draft job note, never a message to a customer.
 - **Drag and drop needed a real browser to test.** The Playwright suite found that a real mouse
   couldn't drag a job on the board, which no unit test or keyboard walkthrough showed (#18).
 - **ADR-005 was written with the code,** as planned: in-process `JobChanged` events now, an
   outbox and Kafka in v0.2.
+- **Offline is tested by cutting the network, not by stubbing it** (v0.3). The end-to-end test
+  found what the unit tests couldn't: Expo's web build loaded each screen's code the first time
+  it was opened, so a job opened for the first time with no signal was a blank page. The web
+  build ships one bundle now.
+- **Shared demo users and wrong passwords don't mix in parallel tests** (v0.3). A failed
+  sign-in bumps the user's lockout counter, and the next correct sign-ins all race to reset it
+  on Identity's concurrency stamp. Wrong-password tests use a user of their own.

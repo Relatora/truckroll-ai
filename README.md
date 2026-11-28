@@ -4,8 +4,8 @@ A CRM for heating, cooling and plumbing companies, with AI where the day actuall
 finding what's installed at a house, picking the right technician for a job, and turning a
 phone call into a booked job and a follow-up.
 
-It's built on ASP.NET Core 10, EF Core, MySQL, Redis, SignalR and Next.js. Everything runs on one
-machine and costs nothing: a local model through Ollama, with Claude one setting away.
+It's built on ASP.NET Core 10, EF Core, MySQL, Redis, SignalR and Next.js, with a React Native
+app for the technicians that works with no signal. Everything runs on one machine and costs nothing: a local model through Ollama, with Claude one setting away.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark/landing.png">
@@ -32,6 +32,24 @@ The full-size video is [truckroll-demo.mp4](docs/demo/truckroll-demo.mp4), and
 | **Customer 360.** The home, its equipment with serials and warranties, the membership plan and every visit, in one place.                                                                                                                            | ![A customer's page](docs/screenshots/light/customer-360.png)                       |
 | **The owner's numbers.** Jobs, first-time fix, revenue, hours to dispatch and memberships for each branch, against the previous period.                                                                                                              | ![The owner dashboard](docs/screenshots/light/dashboard.png)                        |
 | **MCP access.** Each person creates their own token and pastes a generated config into Claude Desktop. Seven tools, all running as that person.                                                                                                       | ![The MCP access page](docs/screenshots/light/mcp-access.png)                       |
+
+### The technician app
+
+<table>
+  <tr>
+    <td width="33%"><img alt="Nadia's day as a route of stops, with a bar saying everything is sent" src="docs/screenshots/light/field-day.png"></td>
+    <td width="33%"><img alt="A job on the phone: the summary, the customer, access notes and the actions" src="docs/screenshots/light/field-job.png"></td>
+    <td width="33%"><img alt="The day with no signal: one change saved on the phone, to be sent later" src="docs/screenshots/light/field-offline.png"></td>
+  </tr>
+</table>
+
+A technician's day on their phone, in [`mobile/`](mobile/): the stops as a route, the customer,
+the access notes, the equipment and its last five visits. Start, complete and notes all work
+with no signal. Each change is saved on the phone first and sent when the signal comes back,
+as a command with an id the phone made, so a change sent twice lands once. If the office moved
+the job in the meantime, the office wins: the technician's resolution is kept as a note, and the
+app says what happened in one sentence
+([ADR-011](docs/adr/011-offline-changes-office-wins-on-assignment.md)).
 
 There's also a jobs list with booking, sign-in by role, a ⌘K command palette, and light and dark
 themes. Every screenshot is also in [dark](docs/screenshots/dark/).
@@ -165,7 +183,7 @@ places that company wants AI. Here's where each part lives, and what's still pla
 | Docker                                 | Aspire runs MySQL, Redis and Kafka in containers; tests use Testcontainers, Kafka included ([ADR-008](docs/adr/008-aspire-for-local-orchestration.md))  |
 | Kafka                                  | Every job change and its event commit together through a transactional outbox, and a relay sends them to Kafka. The board, the search index and a notifications drafter each read as a consumer group of their own ([ADR-005](docs/adr/005-modular-monolith-then-kafka.md), [ADR-009](docs/adr/009-one-topic-at-least-once.md)) |
 | Observability, Datadog                 | OpenTelemetry traces, metrics and logs: model calls carry the provider, model and token counts, and job events are counted by type. The Aspire dashboard shows them locally. Set a Datadog API key and the Datadog Agent gets a copy over OTLP, for a dashboard committed as JSON ([ADR-010](docs/adr/010-opentelemetry-to-datadog-agent.md), [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md)) |
-| React Native                           | The technician app, offline first, is **v0.3** ([ROADMAP.md](ROADMAP.md))                                                        |
+| React Native                           | `mobile/`: the technician app in Expo, offline first. Changes queue on the phone and sync as idempotent commands; Playwright proves it with the browser's network cut ([ADR-011](docs/adr/011-offline-changes-office-wins-on-assignment.md)) |
 | Kubernetes, GitHub Actions             | A workflow is committed and runs the same gate script. Kubernetes with Argo CD is **v0.4**                                       |
 
 ## Measured
@@ -246,6 +264,12 @@ about 40 seconds. The `api` resource in the dashboard has **Reset demo data** an
 knowledge index** buttons. The demo is seeded for the day it was created, so reset it on
 another day.
 
+**The technician app.** With the stack up, from `mobile/`: `npm install`, then
+`npx expo export --platform web` and `npm run serve:web`. Open http://localhost:8081 at phone
+size and sign in as `nadia@kestrel.test`. `npm run android` runs it in an emulator or on a phone
+with Expo Go; [mobile/README.md](mobile/README.md) has the details, including how to point a
+phone at your machine.
+
 **Claude instead of Ollama.** Change one setting and add a key. Embeddings stay local either way
 ([ADR-004](docs/adr/004-models-behind-microsoft-extensions-ai.md)).
 
@@ -269,14 +293,17 @@ rewrites its page in `evals/`.
 
 `dotnet format`, a Release build with warnings as errors, 272 xUnit tests against real MySQL and
 Redis in Testcontainers, ESLint, `tsc` and a production `next build`. Then the technician app:
-its lint rules, `tsc`, 31 Vitest tests of the offline queue and sync engine, and its web bundle.
+its lint rules, `tsc`, 32 Vitest tests of the offline queue, sync engine and formatting, and its web bundle.
 Tests never call a real model: a scripted fake chat client and a hashing embedder stand in. GitHub Actions is locked on
 this account, so the gate runs locally before every merge; the workflow in `.github/workflows`
 runs the same script once it's unlocked.
 
 With the stack running, `./scripts/ci.ps1 -EndToEnd` (or `./scripts/ci.sh --e2e`) adds the
 Playwright tests: each role signs in, a dispatcher drags a job between lanes while a second board
-follows live, the assistant answers with citations, and a call becomes a booked job. They use the
+follows live, the assistant answers with citations, and a call becomes a booked job. Two of
+them run the technician app with the browser's network really cut: work done offline reaches
+the office once, stamped with the time it was done, and a job the office takes back stays taken
+back without losing what she wrote. Playwright exports and serves the app itself. They use the
 real model, so they check the shape of an answer, not its wording. `npm run capture` in `web/`
 regenerates the screenshots and the demo video.
 
@@ -292,7 +319,7 @@ regenerates the screenshots and the demo video.
 | [ONBOARDING.md](docs/ONBOARDING.md)   | First day: setup, troubleshooting, a reading order and a first ticket |
 | [CONTRIBUTING.md](CONTRIBUTING.md)    | Branches, commits, PRs and the quality gate                         |
 | [CODE_REVIEW.md](docs/CODE_REVIEW.md) | What I look for in review                                           |
-| [ROADMAP.md](ROADMAP.md)              | Kafka, the technician app and hosting, planned as a quarter         |
+| [ROADMAP.md](ROADMAP.md)              | What shipped in each release, and hosting next, planned as a quarter |
 | [DEMO.md](docs/DEMO.md)               | A two-minute demo script                                            |
 
 ## Known limits
@@ -305,6 +332,9 @@ regenerates the screenshots and the demo video.
 - **One relay per deployment.** The outbox relay assumes a single API instance; a second would
   send the same events again (consumers would ignore them, but it's waste). A lease comes with
   hosting in v0.4 ([ADR-009](docs/adr/009-one-topic-at-least-once.md)).
+- **The technician app is proven in a browser, not yet on a phone.** The end-to-end tests run
+  its web build, because an Android emulator doesn't fit in memory next to the stack here. The
+  secure store (Keychain, Keystore) and the native back gesture haven't run on a device.
 - **Straight-line distance.** Dispatch scores distance as the crow flies, not by road.
 - **Demo data only.** Kestrel Home Comfort, its people, customers and equipment brands are
   made up. Nothing is ever sent to a customer.
@@ -313,8 +343,8 @@ regenerates the screenshots and the demo video.
 
 .NET 10 · ASP.NET Core · EF Core 10 · MySQL 8.4 · Redis 8 (NRedisStack) · Kafka (Confluent.Kafka) · SignalR · Aspire 17 ·
 Microsoft.Extensions.AI · Ollama · Anthropic · ModelContextProtocol · Next.js 16 · React 19 ·
-TypeScript · Tailwind 4 · Motion · MapLibre · TanStack Query · xUnit v3 · Testcontainers ·
-Playwright
+TypeScript · Tailwind 4 · Motion · MapLibre · TanStack Query · Expo 58 · React Native · Expo Router ·
+xUnit v3 · Testcontainers · Vitest · Playwright
 
 ## License
 

@@ -29,6 +29,16 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
+  // The technician app's web build, for field.spec.ts and the app's screenshots. Exported once and
+  // served as files on 8081 (the origin the API allows, Field:AppOrigins): Metro's dev server next
+  // to the stack is more than this machine's memory takes. Already running? It's reused.
+  webServer: {
+    command: "npm --prefix ../mobile run build:web && npm --prefix ../mobile run serve:web",
+    url: process.env.TRUCKROLL_FIELD_URL ?? "http://localhost:8081",
+    reuseExistingServer: true,
+    timeout: 300_000,
+    stdout: "ignore",
+  },
   projects: [
     { name: "setup", testMatch: /reset\.setup\.ts/ },
     { name: "e2e", testMatch: /.*\.spec\.ts/, testIgnore: /capture\.spec\.ts/, dependencies: ["setup"] },

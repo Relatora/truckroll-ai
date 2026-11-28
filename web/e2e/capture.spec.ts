@@ -1,6 +1,7 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { nadiasPhone, syncBar } from "./field";
 import { boardIsLive, signIn } from "./helpers";
 
 /**
@@ -97,6 +98,35 @@ for (const scheme of ["light", "dark"] as const) {
       await page.goto("/settings/mcp");
       await expect(page.getByRole("heading", { name: /tokens/i }).first()).toBeVisible();
       await shot("mcp-access");
+    });
+
+    test(`the technician app in ${scheme}`, async ({ browser }) => {
+      const folder = path.join(docs, "screenshots", scheme);
+      mkdirSync(folder, { recursive: true });
+      const { phone, app } = await nadiasPhone(browser, scheme);
+      const shot = async (name: string) => {
+        await app.evaluate(() => document.fonts.ready);
+        await app.waitForTimeout(800);
+        await app.screenshot({ path: path.join(folder, `${name}.png`) });
+      };
+
+      await shot("field-day");
+
+      await app.getByRole("link", { name: /In progress$/ }).first().click();
+      await expect(app.getByRole("button", { name: "Back to your day" })).toBeVisible();
+      await shot("field-job");
+
+      // A note written with no signal, and the day saying it's kept on the phone. The phone is
+      // closed before it reconnects, so the note never reaches the office and both passes
+      // photograph the same day.
+      await phone.setOffline(true);
+      await app.getByLabel("New note").fill("Left the old blower motor in the garage for the homeowner.");
+      await app.getByRole("button", { name: "Add note" }).click();
+      await app.getByRole("button", { name: "Back to your day" }).click();
+      await expect(syncBar(app)).toContainText("No signal. 1 change saved on this phone");
+      await shot("field-offline");
+
+      await phone.close();
     });
   });
 }

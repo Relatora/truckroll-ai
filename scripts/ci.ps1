@@ -18,7 +18,8 @@
       9. app tests       Vitest: the offline queue, the sync engine and the API client
      10. app export      The app's web bundle still builds (every route compiles)
      11. playwright      (-EndToEnd only) the demo path as each role, in a real browser, against
-                         the running stack with the real model
+                         the running stack with the real model; and the technician app's web
+                         build with the browser's network cut (Playwright serves it on 8081)
 
     Step 11 is a run of its own: it needs the stack up (Aspire, `next dev`, Ollama), and step 6
     refuses to build while `next dev` runs. So a full check is `ci.ps1`, then start the stack and

@@ -191,9 +191,7 @@ public static class CallEndpoints
         }
 
         // One transaction: a new customer, their home and the job either all exist or none do.
-        // READ COMMITTED, not MySQL's default REPEATABLE READ: booking picks the next job number
-        // as MAX + 1 and retries on a clash, and under a frozen snapshot every retry would read
-        // the same stale maximum. (Found by the tests: parallel bookings made this one fail.)
+        // READ COMMITTED, the same level every booking uses (BeginOrJoinTransactionAsync says why).
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
 
         var propertyId = request.PropertyId;

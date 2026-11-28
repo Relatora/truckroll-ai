@@ -38,6 +38,11 @@ copy with their waiting changes replayed on top, so when the office wins a confl
 nothing to undo: the change leaves the queue, the server's explanation becomes a notice, and the
 next copy of the day shows what the office decided.
 
+The web build ships every screen in one bundle (`asyncRoutes: { web: false }` in `app.json`).
+Expo's default for web loads each screen's code the first time it's opened, and a job opened
+for the first time with no signal was a blank page (found by the end-to-end test). A phone
+build always has every screen on the device.
+
 ## Checks
 
 ```powershell
@@ -46,4 +51,7 @@ npm run typecheck
 npm test             # Vitest: the queue, the engine against a fake server, the client
 ```
 
-The repository's gate (`scripts/ci.ps1`) runs these and builds the web bundle.
+The repository's gate (`scripts/ci.ps1`) runs these and builds the web bundle. With the stack
+running, `npm run e2e` in `web/` includes `e2e/field.spec.ts`: the app's web build with the
+browser's network really cut. Playwright exports and serves the app itself if nothing is on
+8081.

@@ -1,11 +1,12 @@
 # Roadmap
 
 v0.1.0 was a working demo of the whole idea: the CRM screens a home-services company runs on,
-and AI in the four places it saves time. v0.2.0 made job events reliable and observable. This is what comes next, written the way I'd plan a
+and AI in the four places it saves time. v0.2.0 made job events reliable and observable. v0.3.0 put the day on the technician's phone,
+with or without a signal. This is what comes next, written the way I'd plan a
 quarter with a team: outcomes first, then the work, then how we'd know it worked. Each theme
 is a GitHub milestone with its own issues.
 
-## Where we are (v0.2.0 · Event-driven)
+## Where we are (v0.3.0 · Technician app)
 
 | Area           | What shipped                                                                                                          |
 | -------------- | --------------------------------------------------------------------------------------------------------------------- |
@@ -16,8 +17,30 @@ is a GitHub milestone with its own issues.
 | Calls          | A transcript becomes a proposed job and a drafted follow-up, approved by a person; an outbox instead of sending         |
 | MCP            | Seven tools for Claude Desktop, personal tokens, one draft-only write                                                   |
 | Events         | Every job change commits with its event through a transactional outbox; a relay sends them to one Kafka topic, read by the board, the search index and a notifications drafter |
+| Technician app | Expo (React Native): the day as a route, start, complete and notes offline, synced as idempotent commands; the office wins on assignment and says so |
 | Observability  | OpenTelemetry to the Aspire dashboard and, with a key, the Datadog Agent; model calls carry provider, model and tokens; a committed Datadog dashboard |
-| Proof          | 243 xUnit tests on real MySQL, Redis and Kafka, three evals with bars, 11 Playwright tests, regenerated screenshots and video, ten ADRs |
+| Proof          | 272 xUnit tests on real MySQL, Redis and Kafka, 32 Vitest tests of the offline queue, three evals with bars, 13 Playwright tests (two with the network really cut), regenerated screenshots and video, eleven ADRs |
+
+## Shipped in v0.3.0 · Technician app
+
+The plan was an Expo app on the same API, with a device token, offline first, and clear conflict
+rules. That shipped ([ADR-011](docs/adr/011-offline-changes-office-wins-on-assignment.md)), with
+these differences:
+
+- **Commands, not state.** The phone sends what the technician did (start, complete, note), each
+  with an id it made itself, so a change sent twice is applied once. The server holds the rules
+  and explains them in a sentence the app shows as it is.
+- **The proof is the browser with its network cut.** A Playwright test completes a job and adds
+  a note with the browser offline, checks the office has heard nothing, and checks both arrive
+  once when it reconnects, stamped with the time she tapped Complete. A second test takes a job
+  back from her while she works on it offline: the office keeps its decision, and her
+  resolution becomes a note. It runs against the app's web build, because an Android emulator
+  doesn't fit in this machine's memory next to the stack.
+- **Photos and the assistant in the field didn't make it.** Both moved to "Later, not yet"
+  below. The day, the equipment, the history and offline sync came first, because that's the
+  part a technician can't work without.
+- **The job numbers had a race,** found by the gate while the app was being built: bookings at
+  the same moment collided until one failed. They come from a counter row now (#50).
 
 ## Shipped in v0.2.0 · Event-driven
 
@@ -36,21 +59,7 @@ The plan was an outbox, Kafka, a notifications consumer and Datadog. All four sh
 
 ## Next quarter
 
-### 1. v0.3.0 · Technician app (highest priority)
-
-**Outcome:** a technician runs their day from their phone, including in a basement with no
-signal.
-
-- React Native (Expo), with the same API and a token scheme for devices.
-- Today's jobs, directions, the equipment history at the address, notes and photos.
-- Offline first: changes queue on the device and sync when the signal returns, with clear
-  conflict rules (the office wins on assignment, the technician wins on notes).
-- The assistant in the field: "what's the error code on a Calderon CAL-80?" answered from the
-  manuals, cited.
-- **We'd know it worked when:** a technician can close a job in airplane mode and it shows up
-  on the dispatcher's board within a minute of reconnecting.
-
-### 2. v0.4.0 · Hosted
+### 1. v0.4.0 · Hosted (highest priority)
 
 **Outcome:** a reviewer can sign in to a live demo without installing anything.
 
@@ -70,6 +79,15 @@ signal.
 ## Later, not yet
 
 These are good ideas that aren't worth doing before the work above.
+
+- **The field app on real phones.** Store builds with EAS, the secure store and the back
+  gesture checked on a device, and push for "a job was added to your day". The web build proves
+  the sync; a device proves the phone.
+- **Photos on a job,** queued offline like notes. They need object storage, which comes with
+  hosting.
+- **The assistant in the field:** "what's the error code on a Calderon CAL-80?", answered from
+  the manuals with citations. The retrieval exists; the phone needs a way to ask it that works
+  on a bad signal.
 
 - **Sending email and SMS for real.** Follow-ups are drafts on purpose. Sending needs consent
   tracking, unsubscribe handling and a provider, and that's a project of its own.

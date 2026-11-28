@@ -82,9 +82,37 @@ Click **Approve**. The job is booked, and the draft is in the Outbox.
 
 ---
 
+## Extra: the technician with no signal (45 s)
+
+For a longer call, or when someone asks about the React Native requirement. Serve the
+technician app first (`mobile/`: `npx expo export --platform web`, then `npm run serve:web`),
+and open http://localhost:8081 in a window about the size of a phone, with the browser's
+developer tools docked beside it.
+
+Sign in as **nadia@kestrel.test** and open the job marked **In progress**.
+
+> "This is Nadia's phone. She's about to go into a basement."
+
+In the developer tools, open **Network** and choose **Offline**. Tap **Complete job**, write a
+resolution, and complete it. Go back to the day: the bar says the change is saved on the phone.
+
+> "No signal, and nothing lost. The change is on the phone, with the time she did it. The office
+> hasn't heard yet: Alex's board still shows the job in progress."
+
+Show Alex's board in the other window. Then switch the network back to **No throttling**.
+
+> "Back in range, the phone sends it once, even if it has to send it twice, and the completion
+> carries the time she tapped the button, not the time the signal came back. If Alex had taken
+> the job away in the meantime, the office would win, and her resolution would be kept as a
+> note, with a sentence telling her what happened."
+
+---
+
 ## If something goes wrong live
 
 - **A slow first answer:** the model is loading. Keep talking; the sources show first.
 - **The board says "Reconnecting":** the API restarted. Refresh the page.
+- **The phone says "This phone was signed out on the web":** a reset clears every token. Sign
+  in on the phone again.
 - **The data looks wrong for today:** **Reset demo data**, then wait about a minute for the
   search index to rebuild before you ask a question.
