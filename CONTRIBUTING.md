@@ -51,8 +51,8 @@ Land the model and the migration first, then the endpoint, then the screen, then
 ## Tests
 
 - Integration tests for anything a person or an AI client can do, against real MySQL and
-  Redis in Testcontainers. Unit tests for pure logic (chunking, rank fusion, PII masking,
-  dispatch scoring).
+  Redis in Testcontainers (the event tests add a real Kafka broker). Unit tests for pure logic
+  (chunking, rank fusion, PII masking, dispatch scoring).
 - **Never call a real model in tests.** Use the fake chat client and the deterministic fake
   embedder, so tests are fast and give the same answer every time.
 - Access rules get tested from both sides: the person who should get in and the one who
