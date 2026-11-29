@@ -132,9 +132,9 @@ something an owner would be proud to show a customer, not a template.
 
 ## 6. Proving it works
 
-- **Tests.** xUnit against real MySQL and Redis in Testcontainers. Access rules are tested from
-  both sides on every path (web, retrieval, MCP). Tests never call a real model; a fake
-  `IChatClient` and a deterministic fake embedder stand in.
+- **Tests.** xUnit against real MySQL and Redis in Testcontainers, and a real Kafka broker for
+  the event tests. Access rules are tested from both sides on every path (web, retrieval, MCP).
+  Tests never call a real model; a fake `IChatClient` and a deterministic fake embedder stand in.
 - **Evals.** `tools/Truckroll.Eval` scores three things and writes `evals/results.md`:
   retrieval (about 50 questions with known answers: hit@1, hit@5, MRR), dispatch (scenarios
   with an expected technician: top-1 and top-3 accuracy) and call extraction (field accuracy

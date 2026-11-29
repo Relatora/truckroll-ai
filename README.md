@@ -292,7 +292,8 @@ rewrites its page in `evals/`.
 ```
 
 `dotnet format`, a Release build with warnings as errors, 272 xUnit tests against real MySQL and
-Redis in Testcontainers, ESLint, `tsc` and a production `next build`. Then the technician app:
+Redis in Testcontainers (the event tests add a real Kafka broker), ESLint, `tsc` and a production
+`next build`. Then the technician app:
 its lint rules, `tsc`, 32 Vitest tests of the offline queue, sync engine and formatting, and its web bundle.
 Tests never call a real model: a scripted fake chat client and a hashing embedder stand in. GitHub Actions is locked on
 this account, so the gate runs locally before every merge; the workflow in `.github/workflows`

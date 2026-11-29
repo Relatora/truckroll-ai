@@ -9,7 +9,8 @@
       1. dotnet format   C# style and analyzers match .editorconfig (no style debates in review);
                          EF-generated migrations are excluded
       2. dotnet build    Release build, warnings are errors (Directory.Build.props)
-      3. dotnet test     xUnit against real MySQL and Redis in Testcontainers; no real models
+      3. dotnet test     xUnit against real MySQL and Redis in Testcontainers, and a real
+                         Kafka broker for the event tests; no real models
       4. eslint          Next.js and TypeScript lint rules
       5. tsc             Generate Next.js route types, then type check the web app
       6. next build      The production bundle still builds
