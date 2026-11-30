@@ -284,6 +284,11 @@ cd web && npm install && cd ..
 dotnet run --project src/Truckroll.AppHost --launch-profile http
 ```
 
+**Or in one step on Windows:** `.\scripts\demo.ps1` starts Docker Desktop and Ollama if they
+aren't running, starts the stack in its own window (close it to stop), re-seeds the demo for
+today, waits for the knowledge index, warms the model and opens the browser. It's how I start a
+demo: about two minutes from cold, one from warm.
+
 The console prints a link to the Aspire dashboard, which shows every resource with its logs and
 traces. The web app is at http://localhost:3000. Pick a role card on the sign-in page; the
 password for every demo account is `truckroll-demo`.
