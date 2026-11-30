@@ -21,6 +21,43 @@ to see who the rules would send and why, and ask the assistant what's installed 
 The full-size video is [truckroll-demo.mp4](docs/demo/truckroll-demo.mp4), and
 [docs/DEMO.md](docs/DEMO.md) is the two-minute live script.
 
+## Walkthrough videos
+
+Four narrated videos explain how it's built and why, with captions. Click a picture to watch it
+on YouTube, or play them in order as a [playlist](https://www.youtube.com/playlist?list=PLOhNbm6jxozQ).
+To watch offline, download the MP4s and `.srt` captions from the
+[v0.3.1 release](https://github.com/Relatora/truckroll-ai/releases/tag/v0.3.1).
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/AdtK1-YEzJQ"><img src="docs/walkthrough/architecture.jpg" alt="The architecture video, 5 minutes 48 seconds"></a>
+      <br><b>The architecture</b> · 5:48<br>
+      Ten animated diagrams: requests and the access rule, events through Kafka, hybrid search,
+      dispatch ranking, model calls and offline sync.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/3f3N2ysbGyc"><img src="docs/walkthrough/codebase.jpg" alt="The codebase video, 7 minutes 43 seconds"></a>
+      <br><b>The codebase</b> · 7:43<br>
+      Fourteen stops through the code, from the API's table of contents to the quality gate,
+      with real excerpts and line numbers.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/KDqRaqVob-4"><img src="docs/walkthrough/gui.jpg" alt="The screens video, 5 minutes 9 seconds"></a>
+      <br><b>The screens</b> · 5:09<br>
+      Eleven screens of the office app and the technician app, seen by the owner, a dispatcher,
+      customer service and a technician.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/5aAmnp7Hcpk"><img src="docs/walkthrough/usability.jpg" alt="The usability video, 3 minutes 55 seconds"></a>
+      <br><b>Usability</b> · 3:55<br>
+      Ten choices that make it easy to use for a busy office and a technician in a basement.
+    </td>
+  </tr>
+</table>
+
 ## What's in it
 
 |                                                                                                                                                                                                                                                        |                                                                                     |
