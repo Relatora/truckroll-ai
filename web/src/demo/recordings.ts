@@ -3,10 +3,10 @@ import type { EquipmentKind, JobPriority, JobType } from "@/lib/customers";
 import { local, startOf } from "./company";
 
 /**
- * What the real model said, copied from runs of the full stack: the words of every answer, and of
- * every call's summary and follow-up, are the model's own. The passages an answer cites are rebuilt
- * from company.json in PassageBuilder.cs's wording. Add to it only from a real run. Job and equipment dates are stored as {{day:-120}}, days from
- * today, because the demo company moves with the calendar and its answers have to move with it.
+ * What the real model said, word for word: every answer, and every call's summary and follow-up.
+ * How they were made is in ADR-012. A take that got a fact wrong is left out, never corrected.
+ * Job and equipment dates are stored as {{day:-120}}, days from today, because the demo company
+ * moves with the calendar and its answers have to move with it.
  */
 
 export type RecordedSource = {

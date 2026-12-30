@@ -22,8 +22,8 @@ The full-size video is [truckroll-demo.mp4](docs/demo/truckroll-demo.mp4), and
 [docs/DEMO.md](docs/DEMO.md) is the two-minute live script.
 
 `NEXT_PUBLIC_DEMO=1 npm run build` in `web/` builds a guided demo that needs no server: the same
-screens, with the sample company in the visitor's browser and the model's answers played back from
-real runs ([ADR-012](docs/adr/012-demo-runs-in-the-browser.md)).
+screens, with the sample company in the visitor's browser and the model's recorded answers played
+back ([ADR-012](docs/adr/012-demo-runs-in-the-browser.md)).
 
 ## Walkthrough videos
 

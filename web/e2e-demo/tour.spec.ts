@@ -127,14 +127,32 @@ test("a second tab follows the first", async ({ page, context }) => {
   await expect(emergency(other, "Nadia Kowalczyk's lane")).toHaveCount(1);
 });
 
-test("never offers what it can't play back", async ({ page }) => {
-  for (const [who, count] of [["dispatcher", 1], ["csr", 1], ["manager", 0]] as [Person, number][]) {
+for (const who of ["dispatcher", "csr", "manager", "owner", "technician"] as Person[]) {
+  test(`everything suggested to the ${who} has an answer with sources`, async ({ page }) => {
     await signIn(page, who, "/assistant");
-    await expect(page.getByText(count ? "This demo plays back real answers." : "no recorded answers for this person")).toBeVisible();
-    await expect(page.locator("main button", { hasText: /\?$/ })).toHaveCount(count);
+    const suggested = page.locator("main button", { hasText: /\?$/ });
+    await expect(suggested).toHaveCount(4);
+    for (const question of await suggested.allInnerTexts()) {
+      await page.goto("/assistant");
+      await page.getByRole("button", { name: question }).click();
+      await expect(page.getByText("Answer ready.")).toBeAttached({ timeout: 20_000 });
+      await expect(page.locator("main")).not.toContainText("{{");
+      await expect(page.getByText(/can't answer new questions/)).toHaveCount(0);
+    }
+  });
+}
+
+test("never offers to read a call it has no recording of", async ({ page }) => {
+  await signIn(page, "owner", "/calls");
+  for (const [caller, recorded] of [["Doug Hartley", true], ["Kwame Mensah", true], ["Andre Fontaine", false], ["my tankless thing", false], ["I smell gas", false]] as const) {
+    await page.locator("main button, main a").filter({ hasText: caller }).first().click();
+    const analyse = page.getByRole("button", { name: "Analyse the call" });
+    if (recorded) {
+      await analyse.click();
+      await expect(page.getByRole("button", { name: /^Approve/ })).toBeVisible();
+    } else {
+      await expect(analyse).toBeDisabled();
+      await expect(page.getByText("no recorded reading of this call")).toBeVisible();
+    }
   }
-  await signIn(page, "dispatcher", "/calls?call=2");
-  await page.locator("main button, main a").filter({ hasText: "Sandra Kowalski" }).first().click();
-  await expect(page.getByText("no recorded reading of this call")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Analyse the call" })).toBeDisabled();
 });

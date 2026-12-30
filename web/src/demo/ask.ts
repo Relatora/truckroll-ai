@@ -31,16 +31,21 @@ async function answersFor({ company, scope }: Context) {
     return !!customer && scope.seesCustomer(customer);
   };
 
-  const found = new Map<string, { question: string; answer: RecordedAnswer }>();
+  const found = new Map<string, { question: string; answer: RecordedAnswer; own: boolean }>();
   for (const [key, answer] of Object.entries(answers)) {
     const [email, question] = [key.slice(0, key.indexOf(": ")), key.slice(key.indexOf(": ") + 2)];
     const own = email === scope.me.email;
-    if (own || (!found.has(plain(question)) && answer.sources.every(mayOpen))) found.set(plain(question), { question, answer });
+    if (own || (!found.has(plain(question)) && answer.sources.every(mayOpen))) found.set(plain(question), { question, answer, own });
   }
   return found;
 }
 
-export const recordedQuestions = async () => [...(await answersFor(await open())).values()].map(({ question }) => question);
+/** Four to suggest, like the real page: this person's own first, then a colleague's they may see. */
+export const recordedQuestions = async () =>
+  [...(await answersFor(await open())).values()]
+    .sort((a, b) => Number(b.own) - Number(a.own))
+    .slice(0, 4)
+    .map(({ question }) => question);
 
 export async function* playAnswer(question: string, signal: AbortSignal): AsyncGenerator<AskEvent> {
   const context = await open();

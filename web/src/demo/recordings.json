@@ -31,6 +31,545 @@
     "outputTokens": null,
     "grounded": true
    }
+  },
+  "morgan@kestrel.test: Which CAL-80 furnaces are covered by bulletin SB-2024-07?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Calderon Service Bulletin SB-2024-07, CAL-80 Ignitor Cracking > Affected units",
+     "text": "Calderon CAL-80-60, CAL-80-80 and CAL-80-100 furnaces with serial numbers beginning CAL80-19,\nCAL80-20 or CAL80-21 (built 2019 to 2021).",
+     "document": "SB-2024-07"
+    },
+    {
+     "source": "Job",
+     "title": "J-21446: Repair at 354 Sunset Blvd, Guelph, {{day:-410}}",
+     "text": "Repair job J-21446 for Tom Novak at 354 Sunset Blvd, Guelph on {{day:-410}}, completed. Equipment: Calderon CAL-80-80 furnace, serial CAL80-20-10276. Technician: Nadia Kowalczyk.\n\nReported: Furnace not lighting, blower runs but no heat\n\nFound and done: Hot surface ignitor cracked. Replaced with IGN-80H and tested five cycles.\n\nNote from Nadia Kowalczyk, {{day:-410}}: Ignitor cracked again, hairline crack at the base. Part IGN-80H. Unit is in the SB-2024-07 serial range, flagged it for the warranty claim.",
+     "job": "J-21446"
+    },
+    {
+     "source": "Job",
+     "title": "J-21422: Repair at 122 Clover Lane, Guelph, {{day:-427}}",
+     "text": "Repair job J-21422 for Wei Nguyen at 122 Clover Lane, Guelph on {{day:-427}}, completed. Equipment: Calderon CAL-80-80 furnace, serial CAL80-20-10236. Technician: Nadia Kowalczyk.\n\nReported: Furnace not lighting, blower runs but no heat\n\nFound and done: Hot surface ignitor cracked. Replaced with IGN-80H and tested five cycles.\n\nNote from Nadia Kowalczyk, {{day:-427}}: Ignitor cracked again, hairline crack at the base. Part IGN-80H. Unit is in the SB-2024-07 serial range, flagged it for the warranty claim.",
+     "job": "J-21422"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon Service Bulletin SB-2024-07, CAL-80 Ignitor Cracking > Coverage",
+     "text": "For affected serial numbers, Calderon pays for the ignitor, the bracket kit and one hour of\nlabour, regardless of the unit's normal warranty status, until December 31, 2027. File the claim\nunder SB-2024-07, not under the standard warranty.",
+     "document": "SB-2024-07"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon Service Bulletin SB-2024-07, CAL-80 Ignitor Cracking > The fix",
+     "text": "Replace the ignitor with IGN-80H **and** fit the revised bracket kit BK-80R, which moves the\nelement back to the correct position. Replacing the ignitor alone does not stop it happening\nagain.",
+     "document": "SB-2024-07"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon Service Bulletin SB-2024-07, CAL-80 Ignitor Cracking > The problem",
+     "text": "The ignitor bracket on these units holds the element about 3 mm too close to the burner, so the\nignitor runs hotter than designed and develops hairline cracks at the base. Affected units can\ncrack an ignitor every one to two heating seasons. Symptoms: the blower runs but the burners never\nlight, and the board shows one flash (ignition lockout).",
+     "document": "SB-2024-07"
+    }
+   ],
+   "answer": "The Calderon CAL-80-60, CAL-80-80, and CAL-80-100 furnaces with serial numbers beginning CAL80-19, CAL80-20, or CAL80-21 (built 2019 to 2021) are covered by bulletin SB-2024-07 [1].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 13425,
+    "inputTokens": 1101,
+    "outputTokens": 86,
+    "grounded": true
+   }
+  },
+  "morgan@kestrel.test: Does Comfort Club Plus waive the diagnostic fee?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Comfort Club Membership Benefits > Plans",
+     "text": "| Benefit                              | Comfort Club ($19.99/mo) | Comfort Club Plus ($29.99/mo) |\n| ------------------------------------ | ------------------------ | ----------------------------- |\n| Fall heating tune-up                 | Yes                      | Yes                           |\n| Spring cooling tune-up               | Yes                      | Yes                           |\n| Priority booking                     | Yes                      | Yes                           |\n| Repair discount                      | 10%                      | 15%                           |\n| Diagnostic fee ($99)                 | Charged                  | Waived                        |\n| After-hours fee                      | Half                     | Waived                        |\n| Labour on manufacturer-warranty repairs | Covered               | Covered                       |",
+     "document": "P-102"
+    },
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > After-hours",
+     "text": "After 6 pm on weekdays, and on weekends and statutory holidays, an after-hours fee of $149\napplies on top of the repair. **Comfort Club Plus members pay no after-hours fee**; Comfort Club\nmembers pay half.",
+     "document": "P-101"
+    },
+    {
+     "source": "Document",
+     "title": "Comfort Club Membership Benefits > Upselling",
+     "text": "Offer the Club to every non-member after a repair over $250, and always after a second repair\nwithin a year. Never pressure a customer during an emergency call.",
+     "document": "P-102"
+    },
+    {
+     "source": "Document",
+     "title": "Comfort Club Membership Benefits > Renewal",
+     "text": "Plans renew yearly on their start date and bill monthly. A plan lapses after two missed\npayments. The CSR calls lapsed members once before the plan is cancelled.",
+     "document": "P-102"
+    },
+    {
+     "source": "Document",
+     "title": "Kestrel Home Comfort Workmanship Guarantee > Comfort Club members",
+     "text": "Members get labour covered on any manufacturer-warranty repair, so a warranty part costs them\nnothing at all. See policy P-102.",
+     "document": "W-KHC"
+    },
+    {
+     "source": "Document",
+     "title": "Comfort Club Membership Benefits > Tune-up scheduling",
+     "text": "The fall tune-up runs from mid-September to the end of October, and the spring tune-up from\nmid-April to the end of May. Members who haven't booked by the first of the second month get a\nreminder call.",
+     "document": "P-102"
+    }
+   ],
+   "answer": "Yes, Comfort Club Plus members have their diagnostic fee waived [1].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 1963,
+    "inputTokens": 700,
+    "outputTokens": 15,
+    "grounded": true
+   }
+  },
+  "pat@kestrel.test: What boiler is at 88 Birch Cres?": {
+   "sources": [
+    {
+     "source": "Equipment",
+     "title": "Boiler at 88 Birch Cres, Kitchener",
+     "text": "Hearthmark HMB-110 boiler at 88 Birch Cres, Kitchener, owned by Doug Hartley. Serial number HMB110-16-00342. Installed {{day:-3720}} by us. Parts warranty until {{day:-68}}.",
+     "serial": "HMB110-16-00342"
+    },
+    {
+     "source": "Job",
+     "title": "J-21559: Repair at 88 Birch Cres, Kitchener, {{day:-330}}",
+     "text": "Repair job J-21559 for Doug Hartley at 88 Birch Cres, Kitchener on {{day:-330}}, completed. Equipment: Hearthmark HMB-110 boiler, serial HMB110-16-00342. Technician: Marco Bellini.\n\nReported: Radiators cold upstairs\n\nFound and done: Air in the system. Bled radiators and topped up pressure.\n\nNote from Marco Bellini, {{day:-330}}: Upstairs rads full of air. Bled all, topped to 1.2 bar.",
+     "job": "J-21559"
+    },
+    {
+     "source": "Equipment",
+     "title": "Water heater at 88 Birch Cres, Kitchener",
+     "text": "Aquavane AV-50 water heater at 88 Birch Cres, Kitchener, owned by Doug Hartley. Serial number AV50-16-27710. Installed {{day:-4010}} by another company. Parts warranty until {{day:-1818}}.",
+     "serial": "AV50-16-27710"
+    },
+    {
+     "source": "Job",
+     "title": "J-22071: Repair at 88 Birch Cres, Kitchener, {{day:-40}}",
+     "text": "Repair job J-22071 for Doug Hartley at 88 Birch Cres, Kitchener on {{day:-40}}, completed. Equipment: Hearthmark HMB-110 boiler, serial HMB110-16-00342. Technician: Marco Bellini.\n\nReported: Boiler pressure keeps dropping\n\nFound and done: Expansion tank waterlogged. Recharged tank, repaired a leaking relief valve.\n\nNote from Marco Bellini, {{day:-40}}: System pressure falling to 0.5 bar overnight. Expansion tank had no air charge. Recharged to 12 psi.",
+     "job": "J-22071"
+    },
+    {
+     "source": "Job",
+     "title": "J-21922: Repair at 88 Birch Cres, Kitchener, {{day:-95}}",
+     "text": "Repair job J-21922 for Doug Hartley at 88 Birch Cres, Kitchener on {{day:-95}}, completed. Equipment: Aquavane AV-50 water heater, serial AV50-16-27710. Technician: Marco Bellini.\n\nReported: No hot water, pilot keeps going out\n\nFound and done: Thermocouple failed. Replaced thermocouple and relit pilot.\n\nNote from Marco Bellini, {{day:-95}}: Thermocouple output 8 mV, needs 20+. Replaced, pilot holding.",
+     "job": "J-21922"
+    },
+    {
+     "source": "Equipment",
+     "title": "Boiler at 204 Birch Cres, Kitchener",
+     "text": "Hearthmark HMB-110 boiler at 204 Birch Cres, Kitchener, owned by Wei Scott. Serial number HMB110-23-10030. Installed {{day:-1308}} by us. Parts warranty until {{day:2345}}.",
+     "serial": "HMB110-23-10030"
+    }
+   ],
+   "answer": "The boiler at 88 Birch Cres, Kitchener, is a Hearthmark HMB-110 model, with serial number HMB110-16-00342 [1]. It was installed on {{day:-3720}}, and has a parts warranty until {{day:-68}} [1].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 6453,
+    "inputTokens": 1047,
+    "outputTokens": 80,
+    "grounded": true
+   }
+  },
+  "pat@kestrel.test: How long do we guarantee our installation work?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Kestrel Home Comfort Workmanship Guarantee > Installations",
+     "text": "We guarantee our installation workmanship for **5 years**. If something fails because of how we\ninstalled it (a leaking joint, a wiring fault, a venting problem), we fix it at no charge, parts\nand labour.",
+     "document": "W-KHC"
+    },
+    {
+     "source": "Document",
+     "title": "Kestrel Home Comfort Workmanship Guarantee > Repairs",
+     "text": "Repairs are guaranteed for **1 year**, parts and labour. If the same part fails again within a\nyear, the second repair is free.\n\nRepeat failures of the same part are also a signal: if a customer's equipment has the same\nfailure a third time, the branch manager reviews it and we consider whether the unit has a known\ndefect (check service bulletins) or needs replacing.",
+     "document": "W-KHC"
+    },
+    {
+     "source": "Document",
+     "title": "Kestrel Home Comfort Workmanship Guarantee > Comfort Club members",
+     "text": "Members get labour covered on any manufacturer-warranty repair, so a warranty part costs them\nnothing at all. See policy P-102.",
+     "document": "W-KHC"
+    },
+    {
+     "source": "Document",
+     "title": "Kestrel Home Comfort Workmanship Guarantee",
+     "text": "Our own promise, on top of the manufacturer's warranty.",
+     "document": "W-KHC"
+    },
+    {
+     "source": "Document",
+     "title": "Warranty Registration and Claims > Customer charges",
+     "text": "Warranty parts are free to the customer. Labour is charged at the normal rate, except for\nComfort Club members (P-102) and our own workmanship guarantee (W-KHC).",
+     "document": "P-104"
+    },
+    {
+     "source": "Document",
+     "title": "Frostline Limited Warranty > Registration",
+     "text": "Must be registered within 90 days of installation, or coverage drops to 5 years.",
+     "document": "W-FRO"
+    }
+   ],
+   "answer": "We guarantee our installation workmanship for 5 years [1]. If something fails because of how it was installed, we fix it at no charge, parts and labour [1].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 3043,
+    "inputTokens": 603,
+    "outputTokens": 37,
+    "grounded": true
+   }
+  },
+  "alex@kestrel.test: What counts as an emergency call?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > What counts as an emergency",
+     "text": "- No heat when the outdoor temperature is below 0 °C.\n- No heat in a home with an infant, a senior, or someone medically vulnerable, at any temperature.\n- Any gas smell, or a carbon monoxide alarm sounding. **These follow P-103 first.**\n- Active water leak or a burst pipe.\n- No cooling when Environment Canada has issued a heat warning, for homes with vulnerable people.\n\nEverything else is Urgent (within 48 hours) or Normal.",
+     "document": "P-101"
+    },
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > Response targets",
+     "text": "| Priority  | Target                                        |\n| --------- | --------------------------------------------- |\n| Emergency | Technician on site within 4 hours, same day   |\n| Urgent    | Within 2 business days                        |\n| Normal    | Next available slot                           |\n\nEmergencies go to the front of the board. A dispatcher may move a Normal job to make room, and\nmust call that customer to rebook.",
+     "document": "P-101"
+    },
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > Licences",
+     "text": "A gas emergency must go to a technician with a G2 or G1 licence. A G3 alone can't attend.",
+     "document": "P-101"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Gas smell",
+     "text": "1. Tell the caller to leave the house now, leave the door open, and not use light switches,\n   phones or anything electrical inside.\n2. From outside, they call Enbridge Gas's emergency line or 911.\n3. Book an Emergency job (P-101) for after the utility has made the house safe.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Never",
+     "text": "- Never tell a caller a gas smell is \"probably nothing\".\n- Never have a caller relight anything after a gas smell.\n- Never book a gas-smell call as anything lower than Emergency.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Carbon monoxide alarm",
+     "text": "1. Everyone out of the house, including pets. Call 911 from outside.\n2. Do not go back in until the fire department says it's safe.\n3. Book an Emergency job: a G2 or G1 technician inspects every fuel-burning appliance and the\n   venting, and leaves a written report.",
+     "document": "P-103"
+    }
+   ],
+   "answer": "An emergency call is defined as:\n- No heat when the outdoor temperature is below 0 °C [1].\n- No heat in a home with an infant, a senior, or someone medically vulnerable, at any temperature [1].\n- Any gas smell, or a carbon monoxide alarm sounding, which must follow P-103 guidelines [1][3].\n- Active water leak or a burst pipe [1].\n- No cooling when Environment Canada has issued a heat warning, for homes with vulnerable people [1].\n\nThese calls are prioritized and technicians must be on site within 4 hours on the same day [2].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 18222,
+    "inputTokens": 780,
+    "outputTokens": 128,
+    "grounded": true
+   }
+  },
+  "alex@kestrel.test: Can a G3 technician attend a gas emergency?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > Licences",
+     "text": "A gas emergency must go to a technician with a G2 or G1 licence. A G3 alone can't attend.",
+     "document": "P-101"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Gas smell",
+     "text": "1. Tell the caller to leave the house now, leave the door open, and not use light switches,\n   phones or anything electrical inside.\n2. From outside, they call Enbridge Gas's emergency line or 911.\n3. Book an Emergency job (P-101) for after the utility has made the house safe.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Carbon monoxide alarm",
+     "text": "1. Everyone out of the house, including pets. Call 911 from outside.\n2. Do not go back in until the fire department says it's safe.\n3. Book an Emergency job: a G2 or G1 technician inspects every fuel-burning appliance and the\n   venting, and leaves a written report.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Never",
+     "text": "- Never tell a caller a gas smell is \"probably nothing\".\n- Never have a caller relight anything after a gas smell.\n- Never book a gas-smell call as anything lower than Emergency.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls",
+     "text": "Safety comes before booking. The CSR reads these steps to the caller before anything else.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > What counts as an emergency",
+     "text": "- No heat when the outdoor temperature is below 0 °C.\n- No heat in a home with an infant, a senior, or someone medically vulnerable, at any temperature.\n- Any gas smell, or a carbon monoxide alarm sounding. **These follow P-103 first.**\n- Active water leak or a burst pipe.\n- No cooling when Environment Canada has issued a heat warning, for homes with vulnerable people.\n\nEverything else is Urgent (within 48 hours) or Normal.",
+     "document": "P-101"
+    }
+   ],
+   "answer": "No, a G3 technician cannot attend a gas emergency. According to source [1], a gas emergency must go to a technician with a G2 or G1 licence. [1]",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 3436,
+    "inputTokens": 715,
+    "outputTokens": 39,
+    "grounded": true
+   }
+  },
+  "alex@kestrel.test: How fast must we be on site for an emergency?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > Response targets",
+     "text": "| Priority  | Target                                        |\n| --------- | --------------------------------------------- |\n| Emergency | Technician on site within 4 hours, same day   |\n| Urgent    | Within 2 business days                        |\n| Normal    | Next available slot                           |\n\nEmergencies go to the front of the board. A dispatcher may move a Normal job to make room, and\nmust call that customer to rebook.",
+     "document": "P-101"
+    },
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > What counts as an emergency",
+     "text": "- No heat when the outdoor temperature is below 0 °C.\n- No heat in a home with an infant, a senior, or someone medically vulnerable, at any temperature.\n- Any gas smell, or a carbon monoxide alarm sounding. **These follow P-103 first.**\n- Active water leak or a burst pipe.\n- No cooling when Environment Canada has issued a heat warning, for homes with vulnerable people.\n\nEverything else is Urgent (within 48 hours) or Normal.",
+     "document": "P-101"
+    },
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > Licences",
+     "text": "A gas emergency must go to a technician with a G2 or G1 licence. A G3 alone can't attend.",
+     "document": "P-101"
+    },
+    {
+     "source": "Document",
+     "title": "Emergency Service and After-Hours Calls > After-hours",
+     "text": "After 6 pm on weekdays, and on weekends and statutory holidays, an after-hours fee of $149\napplies on top of the repair. **Comfort Club Plus members pay no after-hours fee**; Comfort Club\nmembers pay half.",
+     "document": "P-101"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Carbon monoxide alarm",
+     "text": "1. Everyone out of the house, including pets. Call 911 from outside.\n2. Do not go back in until the fire department says it's safe.\n3. Book an Emergency job: a G2 or G1 technician inspects every fuel-burning appliance and the\n   venting, and leaves a written report.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Gas smell",
+     "text": "1. Tell the caller to leave the house now, leave the door open, and not use light switches,\n   phones or anything electrical inside.\n2. From outside, they call Enbridge Gas's emergency line or 911.\n3. Book an Emergency job (P-101) for after the utility has made the house safe.",
+     "document": "P-103"
+    }
+   ],
+   "answer": "For an emergency, a technician must be on site within 4 hours, and this must be on the same day [1].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 2845,
+    "inputTokens": 791,
+    "outputTokens": 27,
+    "grounded": true
+   }
+  },
+  "dana@kestrel.test: A customer smells gas. What do I tell them?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Never",
+     "text": "- Never tell a caller a gas smell is \"probably nothing\".\n- Never have a caller relight anything after a gas smell.\n- Never book a gas-smell call as anything lower than Emergency.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Gas smell",
+     "text": "1. Tell the caller to leave the house now, leave the door open, and not use light switches,\n   phones or anything electrical inside.\n2. From outside, they call Enbridge Gas's emergency line or 911.\n3. Book an Emergency job (P-101) for after the utility has made the house safe.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls > Carbon monoxide alarm",
+     "text": "1. Everyone out of the house, including pets. Call 911 from outside.\n2. Do not go back in until the fire department says it's safe.\n3. Book an Emergency job: a G2 or G1 technician inspects every fuel-burning appliance and the\n   venting, and leaves a written report.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Gas Smell and Carbon Monoxide Calls",
+     "text": "Safety comes before booking. The CSR reads these steps to the caller before anything else.",
+     "document": "P-103"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon CAL-80 Series Gas Furnace, Service Manual > Maintenance",
+     "text": "Every heating season: replace the filter, clean the flame sensor, inspect the ignitor for\ncracks, check the inducer for bearing noise, verify manifold pressure (3.5 in. w.c. natural gas),\ntest the high limit and pressure switch, and check for carbon monoxide at the flue.",
+     "document": "M-CAL-80"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon CAL-80 Series Gas Furnace, Service Manual > Status light codes",
+     "text": "The control board LED flashes a code, pauses, and repeats.\n\n| Flashes      | Meaning                                         | First check                                    |\n| ------------ | ----------------------------------------------- | ---------------------------------------------- |\n| Steady on    | Normal operation                                |                                                |\n| 1            | Ignition lockout after three failed tries        | Ignitor, flame sensor, gas supply              |\n| 2            | Pressure switch stuck closed                    | Switch contacts, wiring                        |\n| 3            | Pressure switch did not close                   | Tubing, inducer, blocked vent                  |\n| 4            | High limit open                                 | Dirty filter, closed registers, blower         |\n| 5            | Flame sensed with the gas valve off              | Gas valve; shut gas off and call it in         |\n| 6            | Reversed polarity or poor ground                | Line and neutral at the junction box           |",
+     "document": "M-CAL-80"
+    }
+   ],
+   "answer": "- Tell the caller to leave the house now, leave the door open, and not use light switches, phones or anything electrical inside [2].\n- From outside, they should call Enbridge Gas's emergency line or 911 [2].\n- Book an Emergency job (P-101) for after the utility has made the house safe [2].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 5785,
+    "inputTokens": 835,
+    "outputTokens": 75,
+    "grounded": true
+   }
+  },
+  "dana@kestrel.test: When does a membership lapse for missed payments?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Comfort Club Membership Benefits > Renewal",
+     "text": "Plans renew yearly on their start date and bill monthly. A plan lapses after two missed\npayments. The CSR calls lapsed members once before the plan is cancelled.",
+     "document": "P-102"
+    },
+    {
+     "source": "Document",
+     "title": "Comfort Club Membership Benefits > Tune-up scheduling",
+     "text": "The fall tune-up runs from mid-September to the end of October, and the spring tune-up from\nmid-April to the end of May. Members who haven't booked by the first of the second month get a\nreminder call.",
+     "document": "P-102"
+    },
+    {
+     "source": "Document",
+     "title": "Comfort Club Membership Benefits > Upselling",
+     "text": "Offer the Club to every non-member after a repair over $250, and always after a second repair\nwithin a year. Never pressure a customer during an emergency call.",
+     "document": "P-102"
+    },
+    {
+     "source": "Document",
+     "title": "Warranty Registration and Claims > Repeat failures",
+     "text": "When the same part fails on the same unit for the third time, the technician notes it and the\nbranch manager reviews it. Check for a service bulletin first (for example SB-2024-07 for\nCalderon CAL-80 ignitors). If the unit is in a bulletin's range, file under the bulletin, which\nusually extends coverage and pays labour.",
+     "document": "P-104"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon and Hearthmark Limited Warranty > Making a claim",
+     "text": "The installing contractor files the claim with the unit's serial number, the failed part's\nnumber and the date of failure. Parts are shipped to the branch within 5 business days; we use\nour truck stock in the meantime and swap the warranty part back into stock when it arrives.",
+     "document": "W-CAL"
+    },
+    {
+     "source": "Document",
+     "title": "Comfort Club Membership Benefits > Plans",
+     "text": "| Benefit                              | Comfort Club ($19.99/mo) | Comfort Club Plus ($29.99/mo) |\n| ------------------------------------ | ------------------------ | ----------------------------- |\n| Fall heating tune-up                 | Yes                      | Yes                           |\n| Spring cooling tune-up               | Yes                      | Yes                           |\n| Priority booking                     | Yes                      | Yes                           |\n| Repair discount                      | 10%                      | 15%                           |\n| Diagnostic fee ($99)                 | Charged                  | Waived                        |\n| After-hours fee                      | Half                     | Waived                        |\n| Labour on manufacturer-warranty repairs | Covered               | Covered                       |",
+     "document": "P-102"
+    }
+   ],
+   "answer": "A membership lapses after two missed payments, and the CSR calls lapsed members once before the plan is cancelled [1].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 2740,
+    "inputTokens": 764,
+    "outputTokens": 26,
+    "grounded": true
+   }
+  },
+  "nadia@kestrel.test: What should a good CAL-80 ignitor read in ohms?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Calderon CAL-80 Series Gas Furnace, Service Manual > Troubleshooting > Blower runs but burners never light",
+     "text": "Check the ignitor glows orange within 30 seconds of the inducer starting. If it doesn't, measure\nits resistance cold: 40 to 90 ohms is normal, open circuit means it's cracked. Replace with\nIGN-80H only; never touch the element with bare fingers. Units in the serial range listed in\nservice bulletin SB-2024-07 are prone to repeat ignitor cracking.",
+     "document": "M-CAL-80"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon Service Bulletin SB-2024-07, CAL-80 Ignitor Cracking > Affected units",
+     "text": "Calderon CAL-80-60, CAL-80-80 and CAL-80-100 furnaces with serial numbers beginning CAL80-19,\nCAL80-20 or CAL80-21 (built 2019 to 2021).",
+     "document": "SB-2024-07"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon Service Bulletin SB-2024-07, CAL-80 Ignitor Cracking > The fix",
+     "text": "Replace the ignitor with IGN-80H **and** fit the revised bracket kit BK-80R, which moves the\nelement back to the correct position. Replacing the ignitor alone does not stop it happening\nagain.",
+     "document": "SB-2024-07"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon Service Bulletin SB-2024-07, CAL-80 Ignitor Cracking > The problem",
+     "text": "The ignitor bracket on these units holds the element about 3 mm too close to the burner, so the\nignitor runs hotter than designed and develops hairline cracks at the base. Affected units can\ncrack an ignitor every one to two heating seasons. Symptoms: the blower runs but the burners never\nlight, and the board shows one flash (ignition lockout).",
+     "document": "SB-2024-07"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon CAL-80 Series Gas Furnace, Service Manual > Specifications",
+     "text": "| Model       | Input (BTU/h) | Output (BTU/h) | Blower | Filter size  |\n| ----------- | ------------- | -------------- | ------ | ------------ |\n| CAL-80-60   | 60,000        | 48,000         | 1/3 hp | 16 x 25 x 1  |\n| CAL-80-80   | 80,000        | 64,000         | 1/2 hp | 16 x 25 x 1  |\n| CAL-80-100  | 100,000       | 80,000         | 3/4 hp | 20 x 25 x 1  |\n\nIgnition is a silicon carbide hot surface ignitor (part IGN-80H), proven by a flame sensor rod.",
+     "document": "M-CAL-80"
+    },
+    {
+     "source": "Document",
+     "title": "Calderon CAL-80 Series Gas Furnace, Service Manual > Parts",
+     "text": "| Part             | Number     |\n| ---------------- | ---------- |\n| Hot surface ignitor | IGN-80H |\n| Flame sensor     | FS-80      |\n| Pressure switch  | PS-80-0.55 |\n| Control board    | CB-80-2    |\n| Inducer assembly | IND-80     |",
+     "document": "M-CAL-80"
+    }
+   ],
+   "answer": "The ignitor should have a resistance of 40 to 90 ohms when measured cold [1].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 3198,
+    "inputTokens": 1029,
+    "outputTokens": 24,
+    "grounded": true
+   }
+  },
+  "nadia@kestrel.test: Who is allowed to recover refrigerant?": {
+   "sources": [
+    {
+     "source": "Document",
+     "title": "Refrigerant Handling and Records > Who can do it",
+     "text": "Only technicians holding a 313A licence and an Ozone Depletion Prevention card may connect gauges\nto a refrigerant circuit, recover, or charge. Everyone else may change filters and clean coils.",
+     "document": "P-105"
+    },
+    {
+     "source": "Document",
+     "title": "Refrigerant Handling and Records > Records",
+     "text": "For every job that adds or recovers refrigerant, note on the job:\n\n- the refrigerant type (R-410A or R-454B),\n- the amount added or recovered,\n- where the leak was and how it was repaired.\n\nRecovered refrigerant goes back to the branch in a labelled recovery cylinder.",
+     "document": "P-105"
+    },
+    {
+     "source": "Document",
+     "title": "Refrigerant Handling and Records > R-454B",
+     "text": "Units built from 2025 use R-454B, which is mildly flammable (A2L). Use A2L-rated recovery\nequipment and leak detectors, and never braze on a charged system.",
+     "document": "P-105"
+    },
+    {
+     "source": "Document",
+     "title": "Refrigerant Handling and Records > Never top up a leak",
+     "text": "Find and repair the leak before charging. \"Topping up\" a leaking system is against the\nregulations and just brings the customer back next month.",
+     "document": "P-105"
+    },
+    {
+     "source": "Document",
+     "title": "Breezeway BW-150 Heat Recovery Ventilator, Service Manual",
+     "text": "A heat recovery ventilator (HRV) that exchanges stale indoor air for fresh outdoor air while\nrecovering about 70% of the heat. Rated 150 CFM. Required in most new Ontario homes.",
+     "document": "M-BW-150"
+    },
+    {
+     "source": "Document",
+     "title": "Frostline FL-16 Central Air Conditioner, Service Manual",
+     "text": "A 16 SEER2 single-stage split air conditioner. Units built from 2025 use R-454B refrigerant;\nearlier units use R-410A. Sizes FL-16-24, FL-16-30 and FL-16-36 (cooling capacity in thousands\nof BTU/h, so 2, 2.5 and 3 tons). Refrigerant work requires a 313A licence.",
+     "document": "M-FL-16"
+    }
+   ],
+   "answer": "Only technicians holding a 313A licence and an Ozone Depletion Prevention card may recover refrigerant [1].",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 2676,
+    "inputTokens": 725,
+    "outputTokens": 26,
+    "grounded": true
+   }
   }
  },
  "calls": {
@@ -51,6 +590,42 @@
    "safetyConcern": false,
    "followUpSubject": "Furnace Repair - 14 Maple St",
    "followUpBody": "Good morning, Priya. Your furnace is not heating, and the fan runs but no heat, with the error light blinking once and stopping. We will send someone to your home today between noon and 2 PM as your mother is staying and it's very cold. You're on our Comfort Club Plus plan, so there's no charge for the diagnostic. We'll ensure the technician brings any necessary parts to prevent future issues. Kestrel Home Comfort, Guelph, 519-555-0102."
+  },
+  "2": {
+   "model": "qwen2.5:7b",
+   "attempts": 1,
+   "summary": "The caller needs a visit to check the boiler pressure and a relief valve pipe issue.",
+   "callerName": "Doug Hartley",
+   "street": "Birch Crescent",
+   "callerEmail": null,
+   "newCustomer": false,
+   "jobType": "Repair",
+   "priority": "Normal",
+   "equipment": "Boiler",
+   "symptoms": "Pressure dropping, water at the bottom of the relief valve pipe.",
+   "windowDay": "Friday",
+   "windowStartHour": 8,
+   "safetyConcern": false,
+   "followUpSubject": "Boiler Pressure and Relief Valve Pipe Issue",
+   "followUpBody": "Hello Mr. Hartley, we will send someone to check the boiler pressure and the relief valve pipe on Friday between 8 and 10 AM. You are a Comfort Club member and will receive a 10% discount. We will send a confirmation email. Kestrel Home Comfort, Kitchener, 519-555-0101."
+  },
+  "4": {
+   "model": "qwen2.5:7b",
+   "attempts": 1,
+   "summary": "Kwame Mensah needs a repair visit to address a gurgling noise and water on the floor around his furnace.",
+   "callerName": "Kwame Mensah",
+   "street": "231 Lakeview",
+   "callerEmail": null,
+   "newCustomer": false,
+   "jobType": "Repair",
+   "priority": "Normal",
+   "equipment": "Furnace",
+   "symptoms": "Water on the floor and a gurgling noise from the furnace.",
+   "windowDay": "tomorrow",
+   "windowStartHour": 8,
+   "safetyConcern": false,
+   "followUpSubject": "Follow-Up on Furnace Repair",
+   "followUpBody": "Hello Kwame, thank you for contacting Kestrel Home Comfort. We understand you have a gurgling noise and water on the floor around your furnace. We will send someone to check it tomorrow between 8 and 10 AM. If the furnace stops heating, please call us right away. We will provide a price estimate before any work is done. If you're interested, our Comfort Club offers ten percent off this repair. We look forward to helping you. Kestrel Home Comfort, Brantford, 519-555-0104."
   }
  },
  "sentences": {}
