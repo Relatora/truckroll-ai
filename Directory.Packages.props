@@ -10,7 +10,7 @@
          (one through the MySQL provider, one through the design-time package). -->
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <AspireVersion>17.0.0</AspireVersion>
-    <AspNetCoreVersion>10.0.15</AspNetCoreVersion>
+    <AspNetCoreVersion>10.0.16</AspNetCoreVersion>
     <OpenTelemetryVersion>1.18.0</OpenTelemetryVersion>
   </PropertyGroup>
 
@@ -21,6 +21,8 @@
     <PackageVersion Include="Aspire.Hosting.Kafka" Version="$(AspireVersion)" />
     <PackageVersion Include="Aspire.Hosting.MySql" Version="$(AspireVersion)" />
     <PackageVersion Include="Aspire.Hosting.Redis" Version="$(AspireVersion)" />
+    <!-- Comes in through Aspire. Pinned past GHSA-r5w3-c3gf-w53h until Aspire ships with it. -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
   <ItemGroup Label="Aspire client integrations">
@@ -64,7 +66,7 @@
 
   <ItemGroup Label="Data">
     <!-- Pomelo stopped at EF Core 9; Microting continues it for EF Core 10 (docs/adr/002). -->
-    <PackageVersion Include="Microting.EntityFrameworkCore.MySql" Version="10.0.14" />
+    <PackageVersion Include="Microting.EntityFrameworkCore.MySql" Version="10.0.16" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="$(AspNetCoreVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="$(AspNetCoreVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="$(AspNetCoreVersion)" />
