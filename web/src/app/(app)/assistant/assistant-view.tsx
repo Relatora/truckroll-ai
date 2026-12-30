@@ -8,6 +8,8 @@ import { CitationDrawer, sourceKinds } from "@/components/assistant/citation-dra
 import { RichText } from "@/components/assistant/rich-text";
 import { PageHeader } from "@/components/shell/page-header";
 import { useAssistant, type Citation, type Turn } from "@/lib/assistant";
+import { DEMO } from "@/lib/demo";
+import { useRecordedQuestions } from "@/lib/demo-recordings";
 import { useMe, type Role } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +28,7 @@ const SUGGESTIONS: Record<Role, string[]> = {
  */
 export function AssistantView() {
   const { data: me } = useMe();
+  const recorded = useRecordedQuestions(me?.email);
   const { turns, busy, send, stop, reset } = useAssistant();
   const [open, setOpen] = useState<Citation | null>(null);
   const [draft, setDraft] = useState("");
@@ -85,7 +88,7 @@ export function AssistantView() {
 
       <div className="flex-1 space-y-10 pb-8" aria-busy={busy}>
         {turns.length === 0 ? (
-          <Suggestions questions={me ? SUGGESTIONS[me.role] : []} onPick={(q) => void send(q)} />
+          <Suggestions questions={DEMO ? recorded : me ? SUGGESTIONS[me.role] : []} onPick={(q) => void send(q)} />
         ) : (
           turns.map((turn) => <Exchange key={turn.id} turn={turn} onCite={setOpen} onRetry={() => void send(turn.question)} canRetry={!busy} />)
         )}
@@ -134,14 +137,14 @@ export function AssistantView() {
   );
 }
 
-function Suggestions({ questions, onPick }: { questions: string[]; onPick: (question: string) => void }) {
+function Suggestions({ questions = [], onPick }: { questions?: string[]; onPick: (question: string) => void }) {
   return (
     <div className="pt-6">
       <div className="mb-5 flex items-center gap-3">
         <span className="ai-drafted flex size-11 items-center justify-center rounded-2xl bg-violet-soft text-violet" data-generating="true">
           <Sparkles className="size-5" />
         </span>
-        <p className="text-sm text-muted-foreground">Try one of these, or ask your own.</p>
+        <p className="text-sm text-muted-foreground">{DEMO ? (questions.length ? "This demo plays back real answers. The full app answers anything you type." : "This demo has no recorded answers for this person yet. Sign in as Alex to see one.") : "Try one of these, or ask your own."}</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {questions.map((question, i) => (

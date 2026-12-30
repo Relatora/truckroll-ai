@@ -1,3 +1,5 @@
+import { DEMO } from "./demo";
+
 /**
  * A thin wrapper over fetch for the Truckroll API. Every call goes to the same origin (/api is
  * rewritten to the ASP.NET Core API), so the session cookie rides along automatically.
@@ -16,6 +18,11 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  if (DEMO) {
+    const { handle } = await import("@/demo/server");
+    return (await handle(path, init)) as T;
+  }
+
   const response = await fetch(`/api${path}`, {
     ...init,
     headers: { "Content-Type": "application/json", ...init?.headers },

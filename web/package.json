@@ -10,6 +10,7 @@
     "predev": "node scripts/copy-maplibre-worker.mjs",
     "prebuild": "node scripts/copy-maplibre-worker.mjs",
     "e2e": "playwright test --project=e2e",
+    "e2e:demo": "playwright test --config playwright.demo.config.ts",
     "capture": "playwright test --project=capture && node scripts/encode-demo.mjs"
   },
   "dependencies": {

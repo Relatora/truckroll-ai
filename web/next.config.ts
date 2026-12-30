@@ -7,6 +7,8 @@ import type { NextConfig } from "next";
 const apiUrl = process.env.API_URL ?? "http://localhost:5180";
 
 const nextConfig: NextConfig = {
+  // Always defined, so checks on it are settled at build time and the demo is left out when off.
+  env: { NEXT_PUBLIC_DEMO: process.env.NEXT_PUBLIC_DEMO ?? "" },
   cacheComponents: true,
   partialPrefetching: true,
 
@@ -19,6 +21,8 @@ const nextConfig: NextConfig = {
    * (docs/adr/006-same-origin-api.md).
    */
   async rewrites() {
+    // The free online demo has no API to reach: src/demo answers in the browser.
+    if (process.env.NEXT_PUBLIC_DEMO === "1") return [];
     return [
       { source: "/api/:path*", destination: `${apiUrl}/api/:path*` },
       { source: "/hubs/:path*", destination: `${apiUrl}/hubs/:path*` },

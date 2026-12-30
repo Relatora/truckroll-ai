@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import type { EquipmentKind, JobPriority, JobStatus, JobType } from "./customers";
+import { DEMO } from "./demo";
 
 /** Mirrors the records in Truckroll.Api/Features/Dispatch/DispatchEndpoints.cs. */
 
@@ -112,6 +113,24 @@ export function useDispatchHub(branchCode: string | undefined, onChange: (change
   useEffect(() => {
     if (!branchCode) return;
     let disposed = false;
+
+    if (DEMO) {
+      // No hub to join: changes come from this browser, including its other tabs.
+      let leave = () => {};
+      void import("@/demo/state").then(({ onJobChanged }) => {
+        if (disposed) return;
+        leave = onJobChanged((change) => {
+          client.invalidateQueries({ queryKey: ["dispatch", "board"] });
+          handler.current(change);
+        });
+        setState("live");
+      });
+      return () => {
+        disposed = true;
+        leave();
+      };
+    }
+
     const connection: HubConnection = new HubConnectionBuilder()
       .withUrl("/hubs/dispatch")
       .withAutomaticReconnect()

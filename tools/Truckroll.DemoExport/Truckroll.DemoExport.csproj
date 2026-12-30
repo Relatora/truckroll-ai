@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Writes the demo company to web/src/demo/company.json for the browser-only demo (docs/adr/012
+    and web/src/demo). Runs the same generator the database seed uses, so the two can't drift.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Truckroll.Data\Truckroll.Data.csproj" />
+  </ItemGroup>
+
+</Project>

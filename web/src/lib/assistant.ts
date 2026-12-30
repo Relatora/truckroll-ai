@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { ApiError } from "./api";
+import { DEMO } from "./demo";
 
 /** Mirrors the records in Truckroll.Api/Features/Assistant/AssistantEndpoints.cs. */
 
@@ -36,6 +37,12 @@ type ServerEvent =
  * "event:" line and one or more "data:" lines.
  */
 async function* ask(question: string, history: { role: "user" | "assistant"; text: string }[], signal: AbortSignal): AsyncGenerator<ServerEvent> {
+  if (DEMO) {
+    const { playAnswer } = await import("@/demo/ask");
+    yield* playAnswer(question, signal);
+    return;
+  }
+
   const response = await fetch("/api/assistant/ask", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "text/event-stream" },

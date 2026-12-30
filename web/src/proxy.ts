@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { DEMO } from "@/lib/demo";
 
 /** Must match AccessServiceExtensions.CookieName in the API. */
 const SESSION_COOKIE = "truckroll.auth";
@@ -14,7 +15,8 @@ const PUBLIC_PATHS = new Set(["/", "/sign-in"]);
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  if (PUBLIC_PATHS.has(pathname) || request.cookies.has(SESSION_COOKIE)) {
+  // The demo has no session cookie: the browser knows who's signed in, and asks for itself.
+  if (DEMO || PUBLIC_PATHS.has(pathname) || request.cookies.has(SESSION_COOKIE)) {
     return NextResponse.next();
   }
 

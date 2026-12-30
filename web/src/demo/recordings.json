@@ -1,0 +1,57 @@
+{
+ "model": "qwen2.5:7b",
+ "answers": {
+  "alex@kestrel.test: What did we install at 14 Maple St?": {
+   "sources": [
+    {
+     "source": "Equipment",
+     "serial": "FL16-20-11873",
+     "title": "Air conditioner at 14 Maple St, Guelph",
+     "text": "Frostline FL-16-30 air conditioner at 14 Maple St, Guelph, owned by Priya Raman. Serial number FL16-20-11873. Installed {{day:-2240}} by us. Parts warranty until {{day:1412}}."
+    },
+    {
+     "source": "Equipment",
+     "serial": "CAL80-20-04417",
+     "title": "Furnace at 14 Maple St, Guelph",
+     "text": "Calderon CAL-80-100 furnace at 14 Maple St, Guelph, owned by Priya Raman. Serial number CAL80-20-04417. Installed {{day:-2240}} by us. Parts warranty until {{day:1412}}."
+    },
+    {
+     "source": "Equipment",
+     "serial": "AVT199-23-00981",
+     "title": "Tankless water heater at 14 Maple St, Guelph",
+     "text": "Aquavane AVT-199 tankless water heater at 14 Maple St, Guelph, owned by Priya Raman. Serial number AVT199-23-00981. Installed {{day:-1310}} by us. Parts warranty until {{day:3073}}."
+    }
+   ],
+   "answer": "We installed an air conditioner, a furnace, and a tankless water heater at 14 Maple St, Guelph. Specifically:\n- A Frostline FL-16-30 air conditioner with serial number FL16-20-11873.\n- A Calderon CAL-80-100 furnace with serial number CAL80-20-04417.\n- An Aquavane AVT-199 tankless water heater with serial number AVT199-23-00981. [1] [2] [3]",
+   "done": {
+    "model": "qwen2.5:7b",
+    "provider": "ollama",
+    "milliseconds": 2400,
+    "inputTokens": null,
+    "outputTokens": null,
+    "grounded": true
+   }
+  }
+ },
+ "calls": {
+  "1": {
+   "model": "qwen2.5:7b",
+   "attempts": 1,
+   "summary": "Furnace not heating, fan runs but no heat, error light blinking once and stopping. Mother staying, 82 years old, needs to be fixed today as it's very cold.",
+   "callerName": "Priya Raman",
+   "street": "14 Maple St",
+   "callerEmail": null,
+   "newCustomer": false,
+   "jobType": "Repair",
+   "priority": "Emergency",
+   "equipment": "Furnace",
+   "symptoms": "Furnace fan runs but no heat, error light blinking once and stopping.",
+   "windowDay": "today",
+   "windowStartHour": 12,
+   "safetyConcern": false,
+   "followUpSubject": "Furnace Repair - 14 Maple St",
+   "followUpBody": "Good morning, Priya. Your furnace is not heating, and the fan runs but no heat, with the error light blinking once and stopping. We will send someone to your home today between noon and 2 PM as your mother is staying and it's very cold. You're on our Comfort Club Plus plan, so there's no charge for the diagnostic. We'll ensure the technician brings any necessary parts to prevent future issues. Kestrel Home Comfort, Guelph, 519-555-0102."
+  }
+ },
+ "sentences": {}
+}

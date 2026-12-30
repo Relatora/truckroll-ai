@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { useAnalyse, useApprove, useCall, useDismiss, type CallDetail, type CallProposal, type CustomerSource } from "@/lib/calls";
+import { useCanAnalyse } from "@/lib/demo-recordings";
 import { equipmentLabels, type JobPriority, type JobType } from "@/lib/customers";
 import { cn } from "@/lib/utils";
 
@@ -71,6 +72,7 @@ export function CallReview({ id, onBack }: { id: number; onBack: () => void }) {
 
 function AnalysePrompt({ call }: { call: CallDetail }) {
   const analyse = useAnalyse(call.id);
+  const canAnalyse = useCanAnalyse(call.id);
   const [problems, setProblems] = useState<string[] | null>(null);
 
   async function run() {
@@ -89,7 +91,8 @@ function AnalysePrompt({ call }: { call: CallDetail }) {
       <p className="mt-1 text-sm text-muted-foreground">
         It proposes the customer, a job and a follow-up email for you to check. Phone numbers and emails are hidden from the model and put back for you.
       </p>
-      <Button size="lg" className="sheen mt-4 rounded-full px-5" onClick={run} disabled={analyse.isPending}>
+      {!canAnalyse && <p className="mt-3 text-sm font-medium">This demo has no recorded reading of this call. Try Priya&apos;s, from 7:38 a.m.</p>}
+      <Button size="lg" className="sheen mt-4 rounded-full px-5" onClick={run} disabled={analyse.isPending || !canAnalyse}>
         <Sparkles className="size-4" /> {analyse.isPending ? <span className="shimmer-text">Reading the call</span> : "Analyse the call"}
       </Button>
       {problems && <p className="mt-3 text-sm text-destructive">{problems[0]}</p>}

@@ -9,6 +9,7 @@
     <Project Path="tests/Truckroll.Api.Tests/Truckroll.Api.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
+    <Project Path="tools/Truckroll.DemoExport/Truckroll.DemoExport.csproj" />
     <Project Path="tools/Truckroll.Eval/Truckroll.Eval.csproj" />
   </Folder>
 </Solution>
